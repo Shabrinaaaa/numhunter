@@ -7,6 +7,7 @@ Aturan:
     (setiap posisi digit dibuka satu per satu, termasuk digit yang berulang).
 Semakin sedikit percobaan yang dipakai, semakin tinggi skor.
 """
+
 SKOR_AWAL = 100
 PENALTI_PER_PERCOBAAN = 10
 

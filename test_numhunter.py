@@ -2,6 +2,7 @@
 
 Tidak membutuhkan pustaka tambahan. Setiap fungsi test_* menguji satu fitur.
 """
+
 import json
 import os
 import tempfile
@@ -47,7 +48,7 @@ def soal_id_jawaban(db, jawaban):
     raise AssertionError(f"Soal dengan jawaban {jawaban} tidak ada")
 
 
-# ------------------------------------------------------------ Kegiatan 3: data
+# Kegiatan 3: data
 def test_data_awal():
     db = db_baru()
     assert len(db["users"]) == 1 and db["users"][0]["role"] == "admin"
@@ -72,7 +73,7 @@ def test_id_baru():
     assert data_store.id_baru("S", [{"soal_id": "S003"}, {"soal_id": "S001"}], "soal_id") == "S004"
 
 
-# ------------------------------------------------------------ Kegiatan 4: login
+# Kegiatan 4: login
 def test_hash_password():
     a, b = auth.hash_password("abcdef"), auth.hash_password("abcdef")
     assert a != b                                     # garam acak
@@ -115,7 +116,7 @@ def test_hak_akses_peran():
     assert not game.mulai_permainan(db, admin, "S001")[0]
 
 
-# ------------------------------------------------------------ Kegiatan 5: kelola soal
+# Kegiatan 5: kelola soal
 def test_tambah_soal():
     db = db_baru()
     admin = admin_dari(db)
@@ -188,7 +189,7 @@ def test_ubah_dan_hapus_soal():
     assert not soal.hapus_soal(db, admin, "S002")[0]
 
 
-# ------------------------------------------------------------ Kegiatan 6: permainan
+# Kegiatan 6: permainan
 def test_menang_tanpa_salah():
     db = db_baru()
     state = mulai(db, pemain_baru(db), soal_id_jawaban(db, "1945"))
@@ -248,7 +249,7 @@ def test_menyerah():
     assert skor.hitung_skor(state) == 0
 
 
-# ------------------------------------------------------------ Kegiatan 7: skor
+# Kegiatan 7: skor
 def selesaikan(db, jawaban, urutan):
     nomor = len([u for u in db["users"] if u["role"] == "pemain"]) + 1
     state = mulai(db, pemain_baru(db, f"pemain{nomor}"), soal_id_jawaban(db, jawaban))
@@ -285,7 +286,7 @@ def test_skor_terendah_menang_batas_salah():
     assert skor.hitung_skor(selesaikan(db, "1945", "02367" + "1945")) == 0
 
 
-# ------------------------------------------------------------ Kegiatan 8: riwayat
+# Kegiatan 8: riwayat
 def test_catat_dan_baca_riwayat():
     db = db_baru()
     budi, sari = pemain_baru(db, "budi"), pemain_baru(db, "sari")
@@ -314,7 +315,7 @@ def test_catat_dan_baca_riwayat():
     assert ids == ["R001", "R002", "R003"]
 
 
-# ------------------------------------------------------------ Kegiatan 8: leaderboard
+# Kegiatan 9: leaderboard
 def db_leaderboard():
     db = db_baru()
     a, b, c = (pemain_baru(db, n) for n in ("anto01", "bela01", "cici01"))
@@ -407,7 +408,7 @@ def test_label_periode():
     assert leaderboard.label_periode("tahunan", k) == "Tahunan: 2026"
 
 
-# ------------------------------------------------------------ Satu alur utuh
+# Satu alur utuh
 def test_alur_utuh():
     db = db_baru()
     admin = admin_dari(db)

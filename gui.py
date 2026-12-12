@@ -18,7 +18,7 @@ import riwayat
 import skor
 import soal
 
-# ---------------------------------------------------------------- tema
+# tema
 BG = "#F4F6FB"
 KARTU = "#FFFFFF"
 UTAMA = "#4F46E5"
@@ -74,7 +74,7 @@ def pasang_gaya(root):
     gaya.configure("TCombobox", padding=6, fieldbackground=KARTU)
 
 
-# ---------------------------------------------------------------- alat bantu
+# alat bantu
 class Layar(ttk.Frame):
     """Dasar semua layar: menyimpan referensi ke aplikasi dan menyediakan kerangka."""
 
@@ -117,7 +117,7 @@ class Layar(ttk.Frame):
         return bungkus, tree
 
 
-# ---------------------------------------------------------------- login dan daftar
+# login dan daftar
 class LayarLogin(Layar):
     def __init__(self, app):
         super().__init__(app)
@@ -198,7 +198,7 @@ class LayarLogin(Layar):
         self.app.masuk(pengguna)
 
 
-# ---------------------------------------------------------------- menu pemain dan admin
+# menu pemain dan admin
 class LayarMenuPemain(Layar):
     def __init__(self, app):
         super().__init__(app)
@@ -244,7 +244,7 @@ class LayarMenuAdmin(Layar):
         ttk.Button(self, text="Keluar", style="Bahaya.TButton", command=app.keluar).pack(fill="x", pady=(18, 5))
 
 
-# ---------------------------------------------------------------- pilih soal
+# pilih soal
 class LayarPilihSoal(Layar):
     def __init__(self, app, tingkat="mudah"):
         super().__init__(app)
@@ -309,7 +309,7 @@ class LayarPilihSoal(Layar):
         self.mulai(random.choice(belum or daftar)["soal_id"])
 
 
-# ---------------------------------------------------------------- permainan
+# permainan
 class LayarPermainan(Layar):
     def __init__(self, app, state):
         super().__init__(app)
@@ -451,7 +451,7 @@ class LayarHasil(Layar):
         ttk.Button(aksi, text="Menu", command=lambda: app.tampil(LayarMenuPemain)).pack(side="left")
 
 
-# ---------------------------------------------------------------- riwayat dan leaderboard
+# riwayat dan leaderboard
 class LayarRiwayat(Layar):
     def __init__(self, app):
         super().__init__(app)
@@ -521,7 +521,7 @@ class LayarLeaderboard(Layar):
         self.kosong.configure(text="" if baris else "Belum ada permainan pada periode ini.")
 
 
-# ---------------------------------------------------------------- kelola soal (Admin)
+# kelola soal (Admin)
 class LayarKelolaSoal(Layar):
     def __init__(self, app):
         super().__init__(app)
@@ -639,7 +639,7 @@ class FormSoal(tk.Toplevel):
         self.setelah(pesan)
 
 
-# ---------------------------------------------------------------- aplikasi
+# aplikasi
 class App(tk.Tk):
     def __init__(self, db):
         super().__init__()

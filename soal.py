@@ -3,6 +3,7 @@
 Soal terdiri dari petunjuk, jawaban berupa angka, dan tingkat (mudah/sedang/sulit).
 Jumlah digit dihitung otomatis; bila tingkat tidak diisi, dipilih otomatis dari jumlah digit.
 """
+
 import auth
 import data_store
 

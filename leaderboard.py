@@ -3,6 +3,7 @@
 Leaderboard tidak disimpan terpisah. Setiap kali dibuka, total skor tiap pemain
 dihitung ulang dari riwayat yang tanggalnya berada dalam periode yang dipilih.
 """
+
 import calendar
 from datetime import date, datetime, timedelta
 

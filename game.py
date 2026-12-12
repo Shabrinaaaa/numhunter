@@ -5,6 +5,7 @@ digit (0-9) per percobaan. Digit benar terbuka di semua posisinya, digit salah
 dicatat dan mengurangi kesempatan. Menang bila semua digit terbuka, kalah bila
 kesempatan salah habis. Keadaan satu ronde disimpan di memori (dictionary `state`).
 """
+
 import uuid
 
 import auth

@@ -22,6 +22,8 @@ SOAL_AWAL = [
     ("Berapa hasil dari sembilan ratus sembilan puluh sembilan dikali sembilan ratus sembilan puluh sembilan",
      "998001", "sulit"),
 ]
+
+# Username dan password admin
 USERNAME_ADMIN_AWAL = "admin"
 PASSWORD_ADMIN_AWAL = "admin123"
 

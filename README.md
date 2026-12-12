@@ -44,7 +44,6 @@ Modul 3-8 tidak memakai `input()`/`print()` maupun tkinter; semua tampilan hanya
 - Password: 3-5 karakter dan wajib memuat huruf, angka, serta simbol (tanpa spasi).
 - Petunjuk soal: minimal 15 huruf, maksimal 150 karakter; hanya huruf, spasi, dan tanda tanya (?) yang diperbolehkan.
 
-
 ## Database PostgreSQL
 
 NumHunter menggunakan PostgreSQL sebagai penyimpanan utama. File JSON tidak digunakan.
@@ -63,7 +62,6 @@ Koneksi dan struktur tabel mengikuti file `db.py`.
 - Pastikan nama database dan akun PostgreSQL sesuai dengan `KONFIGURASI` pada `db.py`.
 - Jangan menjalankan perintah DROP TABLE secara manual jika ingin mempertahankan data.
 - Tidak perlu membuat atau mengisi file JSON.
-
 
 ### Perbaikan migrasi PostgreSQL
 Saat aplikasi dijalankan, `db.py` akan melepas sementara view `v_riwayat_lengkap`,

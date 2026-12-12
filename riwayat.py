@@ -1,4 +1,5 @@
 """riwayat.py - Kegiatan 8 (bagian 1): riwayat soal yang pernah dimainkan pemain."""
+
 from datetime import datetime
 
 import data_store
